@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoGate: контроль въезда по номерам</title>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Sans+Narrow:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong>AutoGate</strong><span>На территории: <b id="inside">0</b></span></header>
+<main>
+<section>
+  <h1>Проверка машины на въезде</h1>
+  <label id="drop">
+    <input id="files" type="file" accept="image/*" multiple>
+    Перетащите фото или нажмите, чтобы выбрать (до 5 кадров одной машины)
+  </label>
+  <p id="status" role="status"></p>
+  <div id="previews"></div>
+</section>
+<aside id="card" hidden>
+  <img id="crop" alt="Фрагмент фото с номером">
+  <p id="conf"></p>
+  <label>Номер <input id="plate" autocomplete="off" maxlength="12"></label>
+  <label hidden>Марка <input id="make" maxlength="40"></label>
+  <label hidden>Модель <input id="model" maxlength="40"></label>
+  <label hidden>Цвет <input id="color" maxlength="40"></label>
+  <label>Направление
+    <select id="direction"><option>Авто</option><option>Въезд</option><option>Выезд</option></select></label>
+  <label class="check"><input id="checked" type="checkbox"> Номер сверен с фото</label>
+  <button id="save">Записать в журнал</button>
+</aside>
+<section class="log">
+  <div><h2>Журнал</h2>
+    <input id="search" type="search" placeholder="Поиск по номеру" aria-label="Поиск по номеру">
+    <button id="print">Отчёт в PDF</button></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Номер</th><th>Направление</th><th>Время</th><th>Уверенность</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</section>
+<section class="log">
+  <div><h2>Машины</h2><button id="wipe" class="danger">Удалить все данные</button></div>
+  <div id="cars"></div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
