@@ -11,7 +11,7 @@ import cv2
 import numpy as np
 from fast_alpr import ALPR
 
-BASE = Path(__file__).parent
+BASE = Path(__file__).resolve().parent.parent
 DB, PHOTOS, DATASET = BASE / "journal.db", BASE / "photos", BASE / "dataset"
 PHOTOS.mkdir(exist_ok=True)
 DATASET.mkdir(exist_ok=True)
